@@ -498,6 +498,49 @@
 - 始终围绕"现有方法有什么不足，我怎么解决"这个逻辑
 - 引用要新（近3-5年为主），也要有经典文献
 
+**文献综述实战示例（四旋翼抗风扰控制）：**
+
+```markdown
+## 2.1 四旋翼飞行控制方法
+
+### 2.1.1 PID控制
+PID控制是四旋翼最常用的控制方法。PX4和ArduPilot等开源飞控
+均采用级联PID架构[1]。然而，PID在面对外部风扰时，参数整定困难，
+难以同时保证快速响应和抗扰性能[2]。
+
+### 2.1.2 自抗扰控制（ADRC）
+ADRC由韩京清提出[3]，通过扩张状态观测器（ESO）估计并补偿总扰动。
+近年来，ADRC在无人机控制中受到广泛关注[4]。与PID相比，ADRC
+不需要精确的系统模型，但带宽整定（w0和wc）仍需要经验[5]。
+
+### 2.1.3 模型预测控制（MPC）
+MPC通过在线优化求解控制输入，能显式处理约束[6]。然而，
+MPC的计算开销较大，在嵌入式平台上实时性受限[7]。
+
+### 2.1.4 强化学习方法
+近年来，基于深度强化学习的无人机控制成为研究热点[8]。
+然而，RL方法的安全性和可解释性仍是开放问题[9]。
+
+## 2.2 现有方法的不足
+
+综上所述，现有方法存在以下不足：
+1. PID：抗风扰能力弱，参数依赖经验
+2. ADRC：带宽整定缺乏系统方法
+3. MPC：计算开销大，嵌入式部署困难
+4. RL：安全性和可解释性不足
+
+## 2.3 本文方法定位
+
+针对上述不足，本文提出一种基于改进ADRC的抗风扰控制方法，
+通过自适应带宽调整和前馈补偿，在保证实时性的同时提高抗风扰性能。
+
+---
+[1] PX4 Dev Team, "PX4 Autopilot User Guide," 2024.
+[2] Astrom & Hagglund, "PID Controllers," 1995.
+[3] 韩京清, "自抗扰控制技术," 2008.
+[4] ...
+```
+
 ### 3.4 如何用 Connected Papers 发现论文脉络
 
 Connected Papers（https://www.connectedpapers.com）是一个可视化文献关系的工具。
@@ -1196,22 +1239,40 @@ M(q)\ddot{q} + C(q,\dot{q})\dot{q} + g(q) = \tau
 - ❌ "We propose a new method to solve this problem." → 太模糊
 - ✅ "We propose a novel ADRC-based controller that explicitly estimates and compensates for wind disturbances." → 具体明确
 
-**学术写作常用句型：**
+**学术写作常用句型（按论文部分分类）：**
 
-引言部分：
-- "In recent years, ... has received increasing attention due to ..."
-- "However, existing methods suffer from ..."
-- "To address this issue, we propose ..."
+**引言（Introduction）：**
+- 背景引入：`In recent years, ... has received increasing attention due to ...`
+- 现有方法不足：`However, existing methods suffer from ...` / `... remains a challenging problem due to ...`
+- 本文贡献：`To address this issue, we propose ...` / `The main contributions of this paper are as follows: ...`
+- 论文结构：`The rest of this paper is organized as follows: ...`
 
-方法部分：
-- "The overall architecture of our method is shown in Fig. X."
-- "Specifically, we first ..."
-- "The key insight is that ..."
+**方法（Method）：**
+- 架构描述：`The overall architecture of our method is shown in Fig. X.`
+- 具体步骤：`Specifically, we first ...` / `Given the input ..., we compute ...`
+- 关键洞察：`The key insight is that ...` / `The core idea is to ...`
+- 公式引用：`As defined in Eq. (X), ...` / `Substituting (X) into (Y), we obtain ...`
 
-实验部分：
-- "We evaluate our method on ... benchmark."
-- "As shown in Table X, our method outperforms ..."
-- "The results demonstrate that ..."
+**实验（Experiments）：**
+- 实验设置：`We evaluate our method on ... benchmark.` / `The experiments are conducted on ...`
+- 结果描述：`As shown in Table X, our method outperforms ... by X%.`
+- 分析讨论：`The results demonstrate that ...` / `This can be attributed to ...`
+- 消融实验：`To validate the contribution of each component, we conduct ablation studies.`
+
+**结论（Conclusion）：**
+- 总结贡献：`In this paper, we proposed ...`
+- 未来工作：`In the future, we plan to ...` / `One promising direction is ...`
+
+**审稿回复（Rebuttal）：**
+- 感谢：`We sincerely thank the reviewer for the constructive comments.`
+- 修改说明：`We have carefully addressed all the issues raised. Below is our point-by-point response.`
+- 具体回复：`As suggested, we have ... Please see Page X, Line Y in the revised manuscript [highlighted in blue].`
+
+**写作注意事项：**
+- 避免使用"I"或"We think"，使用"We propose/demonstrate/show"
+- 避免口语化表达（"a lot of" → "numerous"）
+- 时态使用：已知事实用现在时，已完成工作用过去时
+- 缩写首次出现时要写全称
 
 ### 7.5 如何画出高水平的论文图表
 
@@ -1820,6 +1881,7 @@ A: 可以但难度较大。建议先从EI会议/中文核心开始积累经验�
 
 | 版本 | 日期 | 变更 |
 |------|------|------|
+| v2.0 | 2026-05-12 | 迭代优化：新增3章+代码示例+FAQ扩展+科研全景图 |
 | v1.0 | 2026-05-12 | 初始版本，完成全部11章+附录 |
 
 ---
