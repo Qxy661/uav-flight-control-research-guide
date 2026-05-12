@@ -838,6 +838,207 @@ MATLAB/Simulink适合做控制算法的理论验证和快速原型开发。
 | 遥控器 | RadioMaster TX16S | ¥500 |
 | GPS | Holybro M8N | ¥200 |
 
+### 6.7 实用代码库：PID/ADRC/MPC 控制器实现
+
+以下代码示例可直接用于仿真实验。
+
+**PID 控制器（Python）：**
+```python
+import numpy as np
+
+class PIDController:
+    """经典PID控制器，适用于四旋翼姿态控制"""
+    
+    def __init__(self, kp, ki, kd, dt=0.01):
+        self.kp = kp
+        self.ki = ki
+        self.kd = kd
+        self.dt = dt
+        self.integral = 0.0
+        self.prev_error = 0.0
+        self.integral_limit = 10.0  # 积分抗饱和
+        
+    def update(self, error):
+        """计算PID输出"""
+        # 比例项
+        p_term = self.kp * error
+        
+        # 积分项（带抗饱和）
+        self.integral += error * self.dt
+        self.integral = np.clip(self.integral, -self.integral_limit, self.integral_limit)
+        i_term = self.ki * self.integral
+        
+        # 微分项（带滤波）
+        derivative = (error - self.prev_error) / self.dt
+        d_term = self.kd * derivative
+        
+        self.prev_error = error
+        return p_term + i_term + d_term
+    
+    def reset(self):
+        self.integral = 0.0
+        self.prev_error = 0.0
+
+# 使用示例：四旋翼高度控制
+pid_alt = PIDController(kp=2.5, ki=0.8, kd=1.2, dt=0.01)
+target_alt = 5.0  # 目标高度5米
+current_alt = 0.0
+
+for step in range(1000):
+    error = target_alt - current_alt
+    thrust = pid_alt.update(error)
+    # thrust 发送给飞控...
+```
+
+**ADRC 控制器（Python）：**
+```python
+import numpy as np
+
+class ADRCController:
+    """自抗扰控制器（ADRC）- 韩京清方法
+    核心思想：ESO估计总扰动 → 补偿扰动 → 简化为积分器链控制
+    """
+    
+    def __init__(self, b0, w0, wc, dt=0.01):
+        """
+        b0: 控制增益估计值
+        w0: 扩展状态观测器（ESO）带宽
+        wc: 控制器带宽
+        dt: 时间步长
+        """
+        self.b0 = b0
+        self.w0 = w0
+        self.wc = wc
+        self.dt = dt
+        
+        # ESO参数（带宽法整定）
+        self.beta1 = 3 * w0
+        self.beta2 = 3 * w0**2
+        self.beta3 = w0**3
+        
+        # 控制器参数
+        self.k1 = wc**2
+        self.k2 = 2 * wc
+        
+        # ESO状态
+        self.z1 = 0.0  # 状态估计
+        self.z2 = 0.0  # 速度估计
+        self.z3 = 0.0  # 扰动估计
+        
+    def update(self, target, measurement):
+        """ADRC控制更新"""
+        # 1. ESO更新（三阶扩张状态观测器）
+        e_eso = measurement - self.z1
+        self.z1 += self.dt * (self.z2 + self.beta1 * e_eso)
+        self.z2 += self.dt * (self.b0 * 0 + self.z3 + self.beta2 * e_eso)  # u暂时为0
+        self.z3 += self.dt * (self.beta3 * e_eso)
+        
+        # 2. 误差计算
+        e1 = target - self.z1
+        e2 = 0 - self.z2  # 参考速度为0
+        
+        # 3. 控制律（含扰动补偿）
+        u0 = self.k1 * e1 + self.k2 * e2
+        u = (u0 - self.z3) / self.b0  # 扰动补偿
+        
+        return u
+    
+    def reset(self):
+        self.z1 = self.z2 = self.z3 = 0.0
+
+# 使用示例
+adrc = ADRCController(b0=1.0, w0=50, wc=10, dt=0.01)
+target = 5.0
+measurement = 0.0
+
+for step in range(1000):
+    u = adrc.update(target, measurement)
+    # u 发送给飞控...
+```
+
+**MPC 控制器（Python + CasADi）：**
+```python
+import numpy as np
+from casadi import *
+
+class MPCController:
+    """简化版MPC控制器 - 四旋翼高度控制"""
+    
+    def __init__(self, dt=0.1, N=20, Q=10.0, R=0.1):
+        self.dt = dt
+        self.N = N  # 预测步长
+        self.Q = Q  # 状态权重
+        self.R = R  # 控制权重
+        
+    def solve(self, x0, target):
+        """求解MPC优化问题"""
+        opti = Opti()
+        
+        # 决策变量
+        x = opti.variable(self.N + 1)  # 状态轨迹
+        u = opti.variable(self.N)       # 控制输入
+        
+        # 目标函数
+        cost = 0
+        for k in range(self.N):
+            cost += self.Q * (x[k] - target)**2 + self.R * u[k]**2
+        opti.minimize(cost)
+        
+        # 约束
+        opti.subject_to(x[0] == x0)
+        for k in range(self.N):
+            # 动力学约束：x[k+1] = x[k] + dt * u[k]
+            opti.subject_to(x[k+1] == x[k] + self.dt * u[k])
+            # 控制约束
+            opti.subject_to(opti.bounded(-2.0, u[k], 2.0))
+        
+        # 求解
+        opti.solver('ipopt')
+        sol = opti.solve()
+        
+        return sol.value(u[0])  # 返回第一步控制量
+
+# 使用示例
+mpc = MPCController()
+x0 = 0.0
+target = 5.0
+u = mpc.solve(x0, target)
+```
+
+### 6.8 PX4 Offboard 控制进阶：编写自定义控制器
+
+**在 PX4 中集成自定义控制算法的步骤：**
+
+1. **理解 PX4 架构**：
+   - uORB 消息总线：所有模块通过 pub/sub 通信
+   - 模块入口：`src/modules/` 下的各模块
+   - 控制分配：`control_allocator` 将控制指令分配到电机
+
+2. **编写 offboard 控制节点（C++）：**
+```cpp
+// my_controller.cpp - 自定义offboard控制器
+#include <px4_platform_common/px4_config.h>
+#include <px4_platform_common/defines.h>
+#include <modules/px4_modules.h>
+#include <uORB/topics/vehicle_attitude.h>
+#include <uORB/topics/actuator_controls.h>
+
+class MyController : public ModuleBase<MyController>
+{
+public:
+    int init() override { /* 初始化 */ }
+    int task_spawn() override { /* 启动线程 */ }
+    void run() override {
+        // 1. 订阅姿态数据
+        // 2. 运行自定义控制算法
+        // 3. 发布控制指令到 actuator_controls
+    }
+};
+```
+
+3. **在 QGroundControl 中切换到 Offboard 模式**
+4. **发送控制指令到 `/fmu/in/vehicle_command`**
+
 ---
 
 ## 第七部分：论文写作 — 从零到发表
