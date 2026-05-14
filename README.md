@@ -99,6 +99,30 @@
 
 ---
 
+## 🗺️ 如何使用这份指南
+
+**三种阅读路径，按你的情况选择：**
+
+**路径A：完全零基础（没读过论文，没搭过仿真）**
+```
+第一部分（认知） → 第二部分（读论文） → 第九部分（工具链） → 
+第六部分（搭环境） → 第十四部分（复现实战） → 后续按需
+```
+
+**路径B：有编程基础但没科研经验**
+```
+第一部分（认知） → 第二部分（读论文） → 第四部分（找问题） → 
+第六部分（搭环境） → 第五部分（方法论） → 第七部分（写作）
+```
+
+**路径C：已搭好环境，想快速出成果**
+```
+第四部分（找问题） → 第五部分（方法论） → 第六部分（实验） → 
+第七部分（写作） → 第八部分（投稿）
+```
+
+---
+
 ## 🔭 科研全景图
 
 ```
@@ -138,6 +162,28 @@
 
 ═══════════════════════════════════════════════════════════════════
 ```
+
+---
+
+## 🚀 第一周行动清单（立即开始）
+
+> 如果你读完这份指南不知道从哪里开始，照着这个清单做就对了。
+
+| 天 | 任务 | 产出 | 耗时 |
+|----|------|------|------|
+| **Day 1** | 安装Ubuntu/WSL2 + ROS2 Humble | 系统环境就绪 | 3h |
+| **Day 2** | 克隆PX4代码，编译SITL，运行第一次仿真 | 看到Gazebo中的四旋翼 | 2h |
+| **Day 3** | 用Zotero保存5篇论文，安装浏览器插件 | Zotero论文库建立 | 1h |
+| **Day 4** | 精读第1篇论文（用三遍法），做笔记 | 第一篇精读笔记 | 2h |
+| **Day 5** | 在PX4上修改PID参数，观察响应曲线变化 | PID调参实验记录 | 2h |
+| **Day 6** | 精读第2篇论文，泛读3篇 | 5篇论文阅读记录 | 2h |
+| **Day 7** | 和导师/学长面谈，确认研究方向 | 明确下一步计划 | 1h |
+
+**完成后你将拥有：**
+- 一个可运行的PX4仿真环境
+- 一个包含5篇论文的Zotero库
+- 2篇精读笔记 + 3篇泛读记录
+- 一个明确的研究方向
 
 ---
 
@@ -231,6 +277,14 @@
 - 控制层（PID/ADRC）：最容易上手，代码资料丰富
 - 规划层（路径规划）：有大量开源代码可复现
 - 仿真验证：不需要硬件，纯软件就能做
+
+> **📌 本章自查清单**
+> - [ ] 我能用自己的话解释"科研是什么"
+> - [ ] 我了解无人机飞控的7层技术栈
+> - [ ] 我确定了自己感兴趣的切入层（控制/规划/仿真）
+> - [ ] 我理解了"从复现开始"的策略
+>
+> **下一步**：进入第二部分，学习如何读论文 → [第二部分](#第二部分论文阅读--科研的第一课)
 
 ---
 
@@ -420,6 +474,15 @@
 - 关注arXiv的 `eess.SY`（系统与控制）和 `cs.RO`（机器人学）
 - 跟踪GitHub上HKUST-Aerial-Robotics、ZJU-FAST-Lab等团队的最新开源
 
+> **📌 本章自查清单**
+> - [ ] 我能用三遍法精读一篇论文（15分钟浏览→理解全文→批判阅读）
+> - [ ] 我有至少1篇论文的精读笔记（用了模板）
+> - [ ] 我能用泛读法快速扫描10篇论文并记录关键信息
+> - [ ] 我知道无人机飞控方向的必读论文清单
+> - [ ] 我在Zotero中建立了论文库
+>
+> **下一步**：学习文献管理和综述写作 → [第三部分](#第三部分文献管理与综述)
+
 ---
 
 ## 第三部分：文献管理与综述
@@ -556,6 +619,14 @@ Connected Papers（https://www.connectedpapers.com）是一个可视化文献关
 - 用Semantic Scholar的"References"和"Citations"补充
 - 建立一个"领域论文地图"的思维导图
 
+> **📌 本章自查清单**
+> - [ ] 我安装并配置了Zotero，建立了论文分类体系
+> - [ ] 我能用Google Scholar/Semantic Scholar高效检索论文
+> - [ ] 我知道文献综述的4种组织方式
+> - [ ] 我能用Connected Papers发现论文脉络
+>
+> **下一步**：学习如何从文献中发现研究问题 → [第四部分](#第四部分找到你的研究问题)
+
 ---
 
 ## 第四部分：找到你的研究问题
@@ -641,6 +712,14 @@ Connected Papers（https://www.connectedpapers.com）是一个可视化文献关
 - 搭建ROS2+PX4仿真环境并实现offboard控制
 - 对比PID/ADRC/MPC在不同扰动条件下的控制效果
 - 基于gym-pybullet-drones的无人机强化学习控制入门
+
+> **📌 本章自查清单**
+> - [ ] 我能区分"好问题"和"坏问题"
+> - [ ] 我掌握了5种从论文中挖掘问题的方法
+> - [ ] 我确定了1-2个感兴趣的研究方向
+> - [ ] 我和导师讨论过课题方向
+>
+> **下一步**：学习研究方法论，设计严谨的实验 → [第五部分](#第五部分研究方法论)
 
 ---
 
@@ -743,6 +822,14 @@ axes[1].set_title('Computation Time Distribution')
 plt.tight_layout()
 plt.savefig('results.pdf', dpi=300, bbox_inches='tight')
 ```
+
+> **📌 本章自查清单**
+> - [ ] 我理解对比实验、消融实验的设计原则
+> - [ ] 我能用Python做基础的数据分析和可视化
+> - [ ] 我知道仿真验证和实物验证的适用场景
+> - [ ] 我能设计一个包含对比实验和消融实验的实验方案
+>
+> **下一步**：搭建无人机飞控仿真环境 → [第六部分](#第六部分无人机飞控实验环境搭建)
 
 ---
 
@@ -864,6 +951,17 @@ def main():
 if __name__ == '__main__':
     main()
 ```
+
+**PX4 环境搭建常见报错与解决：**
+
+| 报错 | 原因 | 解决方案 |
+|------|------|---------|
+| `make px4_sitl gz_x500` 卡住 | Gazebo未安装或版本不对 | `sudo apt install gz-harmonic` 或用 `make px4_sitl gazebo-classic` |
+| `ModuleNotFoundError: No module named 'empy'` | Python依赖缺失 | `pip3 install empy==3.3.4 pyros-genmsg` |
+| `Could not find a package configuration file for "gazebo"` | Gazebo未正确安装 | `bash ./Tools/setup/ubuntu.sh` 重新安装依赖 |
+| `Connection refused` Offboard无响应 | QGC未启动或UDP端口不对 | 确认QGC已启动，检查 `localhost:14540` |
+| WSL2中GUI打不开 | WSL2无图形界面 | 安装VcXsrv或WSLg（Win11自带） |
+| `fatal error: Python.h: No such file or directory` | Python开发包缺失 | `sudo apt install python3-dev` |
 
 ### 6.3 ArduPilot 仿真环境
 
@@ -1124,6 +1222,15 @@ public:
 3. **在 QGroundControl 中切换到 Offboard 模式**
 4. **发送控制指令到 `/fmu/in/vehicle_command`**
 
+> **📌 本章自查清单**
+> - [ ] 我能在PX4 SITL中运行仿真并观察无人机行为
+> - [ ] 我理解PX4的uORB消息架构
+> - [ ] 我能用Python编写Offboard控制节点
+> - [ ] 我至少复现过一个控制算法（PID/ADRC/MPC）
+> - [ ] 我了解XTDrone/Gazebo仿真平台的基本使用
+>
+> **下一步**：学习论文写作，将研究成果转化为学术论文 → [第七部分](#第七部分论文写作--从零到发表)
+
 ---
 
 ## 第七部分：论文写作 — 从零到发表
@@ -1301,6 +1408,34 @@ M(q)\ddot{q} + C(q,\dot{q})\dot{q} + g(q) = \tau
 - Overleaf 官方模板库：https://www.overleaf.com/latex/templates
 - IEEE 官方模板：https://www.ieee.org/conferences/paper-template
 - ACM 模板：https://www.acm.org/publications/proceedings-template
+
+**论文写作实战：标题和摘要示例**
+
+```latex
+% 标题：简洁、具体、包含关键词
+\title{An Improved ADRC-Based Controller for Quadrotor UAVs 
+       Under Wind Disturbances with Adaptive Bandwidth Tuning}
+
+% 摘要：4句话结构
+\begin{abstract}
+Quadrotor UAVs face significant challenges in maintaining stable flight 
+under wind disturbances, where traditional PID controllers exhibit 
+limited robustness.                          % 第1句：背景+问题
+
+Existing active disturbance rejection control (ADRC) methods require 
+manual bandwidth tuning, which is time-consuming and 
+environment-dependent.                      % 第2句：现有方法不足
+
+This paper proposes an improved ADRC controller with adaptive bandwidth 
+adjustment based on real-time disturbance estimation, enabling automatic 
+tuning of the extended state observer (ESO) bandwidth.  % 第3句：本文方法
+
+Experimental results on PX4 SITL demonstrate that the proposed method 
+reduces position tracking error by 42\% and improves settling time by 
+35\% compared to baseline PID and standard ADRC under varying wind 
+conditions.                                 % 第4句：实验结果
+\end{abstract}
+```
 
 ---
 
@@ -1612,6 +1747,57 @@ The Authors
 - **记录日志**：每天记录"今天做了什么，遇到了什么问题，明天要做什么"
 - **周会汇报**：每周和导师/学长汇报进度，获取反馈
 
+**科研日志模板（每天5分钟）：**
+```markdown
+# 科研日志 - 2026-05-12
+
+## 今天做了什么
+- [ ] 阅读论文：XXX et al., "XXX" (2024) - 精读
+- [ ] 编码：实现了XXX算法的Python版本
+- [ ] 实验：运行了PID vs ADRC对比实验
+
+## 遇到的问题
+- PX4 SITL中Offboard模式切换失败，可能是消息频率不够
+- ESO参数w0=50时振荡，需要降低到w0=30
+
+## 明天计划
+- [ ] 调试Offboard模式问题
+- [ ] 运行w0=30的实验
+- [ ] 泛读2篇新的路径规划论文
+
+## 今日收获
+- 理解了ESO带宽与响应速度的关系
+- Offboard模式需要以>2Hz发送心跳
+```
+
+**实验记录模板：**
+```markdown
+# 实验记录 - PID vs ADRC 抗风扰对比
+
+## 实验目的
+验证ADRC在风扰条件下的控制精度优于PID
+
+## 实验设置
+- 环境：PX4 SITL + Gazebo
+- 风扰设置：正弦风，幅值3m/s，周期5s
+- PID参数：kp=2.5, ki=0.8, kd=1.2
+- ADRC参数：b0=1.0, w0=50, wc=10
+- 每组实验运行10次，记录均值和标准差
+
+## 实验结果
+| 方法 | 平均跟踪误差(m) | 最大误差(m) | 标准差 |
+|------|----------------|------------|--------|
+| PID  | 0.45           | 1.2        | 0.12   |
+| ADRC | 0.26           | 0.68       | 0.08   |
+
+## 分析
+ADRC的ESO能实时估计风扰并补偿，因此跟踪误差降低42%。
+
+## 问题与改进
+- w0=50时有轻微振荡，考虑降到w0=30再测试
+- 需要增加阵风（非正弦风）的实验
+```
+
 ### 12.3 避免常见坑
 
 | 坑 | 表现 | 解决 |
@@ -1881,6 +2067,7 @@ A: 可以但难度较大。建议先从EI会议/中文核心开始积累经验�
 
 | 版本 | 日期 | 变更 |
 |------|------|------|
+| v3.0 | 2026-05-12 | 深度迭代：学习自查清单+第一周行动+环境报错+科研日志模板+论文写作实战+三条学习路径 |
 | v2.0 | 2026-05-12 | 迭代优化：新增3章+代码示例+FAQ扩展+科研全景图 |
 | v1.0 | 2026-05-12 | 初始版本，完成全部11章+附录 |
 
